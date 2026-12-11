@@ -472,6 +472,18 @@ function doDodge(f){
   if(M){if(w2){f.dn=0;f.dw=0;f.dcd=55;G.tag="2ª ESQUIVA!";G.tagT=30}else{f.dn=1;f.dw=75;f.dcd=0}}else f.dcd=55;
 }
 function jump(f){if(f.y==0&&!f.atk&&f.dodge<=0&&f.hurt<=0&&!(f.frozen>0)){f.vy=-9;f.jt=0;dust(f.x,3)}}
+// Executa no personagem controlado pelo jogador remoto.
+// O protocolo envia: p=soco, k=chute, d=esquiva, j=pulo, s=especial.
+function netAction(f,action){
+  if(!f||!G||!net.active)return;
+  switch(action){
+    case "p": startAtk(f,"punch"); break;
+    case "k": startAtk(f,"kick"); break;
+    case "d": doDodge(f); break;
+    case "j": jump(f); break;
+    case "s": startSpecial(f); break;
+  }
+}
 const can=()=>state=="fight"&&!G.lock&&!G.paused;
 function press(id,down,up){
   const b=$(id),on=e=>{e.preventDefault();b.classList.add("on");down()},off=e=>{e.preventDefault();b.classList.remove("on");up&&up()};
